@@ -1,0 +1,11 @@
+name: bulus-skill-lab
+display_name: bulus Skill Lab
+version: 0.1.0
+developer: buluslan
+brand: 新西楼.AI
+visibility: public
+github_owner: buluslan
+repository: buluslan/skill-lab
+license: LicenseRef-All-Rights-Reserved
+publish_tencent: false
+publish_xhs: false

@@ -1,0 +1,124 @@
+{
+  "schema_version": 2,
+  "tools": [
+    {
+      "id": "gpt-image2-ecommerce",
+      "access": "public",
+      "repository": "buluslan/gpt-image2-ecommerce",
+      "commit": "73abd50bf2b689b5a453f28ddd7b0016415deec6",
+      "skill_name": "ecom-image2"
+    },
+    {
+      "id": "amazon-listing-doctor",
+      "access": "public",
+      "repository": "buluslan/amazon-listing-doctor",
+      "commit": "5c35168c54ec040abca59b8f16c1e503514e0110",
+      "skill_name": "amazon-listing-doctor"
+    },
+    {
+      "id": "seedance-video-script",
+      "access": "public",
+      "repository": "buluslan/seedance-video-script",
+      "commit": "8b3ffeb5538ba39b24c757ee6db1a4ca18a907f2",
+      "skill_name": "seedance-video-script"
+    },
+    {
+      "id": "bulus-amazon-skill",
+      "access": "public",
+      "repository": "buluslan/bulus-amazon-skill",
+      "commit": "65ef273cc0e8e13446dac353fabbe3dbb4531a9b",
+      "skill_name": "bulus-amazon-skill"
+    },
+    {
+      "id": "amazon-competitor-radar",
+      "access": "member",
+      "repository": "mbgai-members/amazon-competitor-radar",
+      "commit": "bbd011676af0d294c04b364648878c19d9e8e6b9",
+      "skill_name": "amazon-competitor-radar"
+    },
+    {
+      "id": "amazon-keyword-strategy",
+      "access": "member",
+      "repository": "mbgai-members/amazon-keyword-strategy",
+      "commit": "4788a0eaa06c09759eee6dbf9ebb97b494ad6b3e",
+      "skill_name": "amazon-keyword-strategy"
+    },
+    {
+      "id": "bulus-amazon-ads-doctor",
+      "access": "member",
+      "repository": "mbgai-members/bulus-amazon-ads-doctor",
+      "commit": "25b5f293597d139c6989529f73eedf6a4cdfdc3c",
+      "skill_name": "bulus-amazon-ads-doctor"
+    },
+    {
+      "id": "bulus-amz-competitor-monitor",
+      "access": "member",
+      "repository": "mbgai-members/bulus-amz-competitor-monitor",
+      "commit": "c84a4eed748443b77ed275c5147d250e93c6ae71",
+      "skill_name": "bulus-amz-competitor-monitor"
+    },
+    {
+      "id": "bulus-amz-product-scout",
+      "access": "member",
+      "repository": "mbgai-members/bulus-amz-product-scout",
+      "commit": "a7a0f28c3fe7f71cdfbe7b4d0cb78fde509eb34f",
+      "skill_name": "bulus-amz-product-scout"
+    },
+    {
+      "id": "bulus-product-designer",
+      "access": "member",
+      "repository": "mbgai-members/bulus-product-designer",
+      "commit": "4c4b6d95a59c0e1fb9172a6cd459105a7640df3c",
+      "skill_name": "bulus-product-designer"
+    },
+    {
+      "id": "bulus-skill-auditor",
+      "access": "member",
+      "repository": "mbgai-members/bulus-skill-auditor",
+      "commit": "7396b4b6516ced8b5202506f56ca7e63b86f986c",
+      "skill_name": "bulus-skill-auditor"
+    },
+    {
+      "id": "bulus-wiki-manager",
+      "access": "member",
+      "repository": "mbgai-members/bulus-wiki-manager",
+      "commit": "c1cdad2f7c8970f778a5e5daa3ef686477cf9547",
+      "skill_name": "bulus-wiki-manager"
+    },
+    {
+      "id": "ecommerce-competitor-analyzer",
+      "access": "member",
+      "repository": "mbgai-members/ecommerce-competitor-analyzer",
+      "commit": "c131c710c238ae8489a141589851ddbe7bc68978",
+      "skill_name": "ecommerce-competitor-analyzer"
+    },
+    {
+      "id": "n8n-goal-loop",
+      "access": "member",
+      "repository": "mbgai-members/n8n-goal-loop",
+      "commit": "26533fab24282f2d9820abd59bdbd5b50d982324",
+      "skill_name": "n8n-goal-loop"
+    },
+    {
+      "id": "n8n-to-skill",
+      "access": "member",
+      "repository": "mbgai-members/n8n-to-skill",
+      "commit": "320567531095e95daa1c8277488f11dfd84db84d",
+      "skill_name": "n8n-to-skill"
+    },
+    {
+      "id": "review-analyzer-skill",
+      "access": "member",
+      "repository": "mbgai-members/review-analyzer-skill",
+      "commit": "b0e222e955066a37f7c3c2747f8e74a4e93311a2",
+      "skill_name": "review-analyzer-skill"
+    },
+    {
+      "id": "tk-content-fit",
+      "access": "member",
+      "repository": "mbgai-members/tk-content-fit",
+      "commit": "c73b6ad259d7ca7aa24433629217c8832d8ec685",
+      "skill_name": "tk-content-fit"
+    }
+  ]
+}
