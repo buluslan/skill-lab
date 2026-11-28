@@ -4,7 +4,7 @@
 
 你好，我是 **bulus lan**（Blue）。曾任职于京东电商、腾讯广告，现在是一名亚马逊美区卖家，也为跨境企业提供 AI 落地咨询与实战内训。同时，我是公众号 **「新西楼.AI」** 的作者，也是 **「MBG 跨境AI实战圈」** 的发起人。
 
-这里汇总我开发维护的 17 个跨境电商 AI Skill。其中 4 个开源项目可直接获取使用；其余 13 个进阶 Skill 面向「MBG 跨境AI实战圈」会员开放。
+这里汇总我开发维护的 18 个跨境电商 AI Skill。其中 4 个开源项目可直接获取使用；其余 14 个进阶 Skill 面向「MBG 跨境AI实战圈」会员开放。
 
 [个人官网](https://mbgai.vip/) · [了解 MBG 跨境AI实战圈](https://my.feishu.cn/wiki/WNi0wh3mIiOLhzkCLFPcwUr9nrg) · [飞书 Skill Lab](https://my.feishu.cn/wiki/FV87w7QTVi29Qyk3KiIch2kxnxb) · [会员申请 GitHub 权限](https://my.feishu.cn/share/base/shrcnXaPBh0FijhkyHsM5WyE5Se) · [企业合作咨询](https://mbgai.vip/#contact)
 
@@ -21,7 +21,7 @@
 | **Seedance 视频脚本** `seedance-video-script` | 将产品卖点与现有素材整理成分镜脚本和提示词时序，输出分镜指令，不直接渲染视频成品。 | [查看仓库](https://github.com/buluslan/seedance-video-script) |
 | **亚马逊运营全流程** `bulus-amazon-skill` | 提供 13 套业务提示词，串联选品体检、趋势验证、竞品拆解、词库、Listing、作图规划、广告体检与日常复盘。 | [查看仓库](https://github.com/buluslan/bulus-amazon-skill) |
 
-## 会员专享：13 个进阶 Skill
+## 会员专享：14 个进阶 Skill
 
 以下项目面向实战圈会员开放。入会核验后，可获得对应 GitHub 私有仓库的读取与版本更新权限。
 
@@ -35,6 +35,7 @@
 | **产品开发** | **电商产品设计专家** `bulus-product-designer` | 把已确定的产品改进方向整理为设计简报，经确认后制作结构、拆装或工作过程的交互演示，交付 HTML 与可重建源码。 | [加入实战圈](https://wx.zsxq.com/group/28882111881811) |
 | **关键词与流量** | **亚马逊关键词策略** `amazon-keyword-strategy` | 从 ASIN 或词表构建词库，区分主攻、截流与否定词，给出匹配与广告结构建议，不改动广告账户。 | [加入实战圈](https://wx.zsxq.com/group/28882111881811) |
 | **广告诊断** | **亚马逊广告诊断** `bulus-amazon-ads-doctor` | 核对报表时间、币种与归因，结合 ACOS、产品 TCOS 与经营条件排查异常花费。 | [加入实战圈](https://wx.zsxq.com/group/28882111881811) |
+| **经营分析** | **亚马逊店铺CFO** `bulus-amz-business-analysis` | 联查销售、广告、费用与成本，结合库存和资金情景梳理经营变化；按资料条件开展退货及索赔预核查，交付经营诊断报告、行动建议与可回查证据。 | [加入实战圈](https://wx.zsxq.com/group/28882111881811) |
 | **内容拓展** | **亚马逊爆品转 TK 探索** `tk-content-fit` | 交叉验证商品需求、视频演示、内容竞争与达人资源，输出内容方向与最小测试计划。 | [加入实战圈](https://wx.zsxq.com/group/28882111881811) |
 | **流程自动化** | **n8n Goal Loop** `n8n-goal-loop` | 把自动化需求梳理为包含数据流、容错与验收标准的规范指令，仅输出开发目标。 | [加入实战圈](https://wx.zsxq.com/group/28882111881811) |
 | **流程自动化** | **n8n 转 Skill** `n8n-to-skill` | 理解现有 n8n 工作流业务逻辑，重写为可由 Agent 独立实现的专用 Skill。 | [加入实战圈](https://wx.zsxq.com/group/28882111881811) |

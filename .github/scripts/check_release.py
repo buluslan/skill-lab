@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 import sys
 
-HOMEPAGE_SHA256 = '9ea44dd0cb5b9e7f0b45cf7163687ef9b9f82ffed6329f7c0a5d782e34486a7c'
+HOMEPAGE_SHA256 = '321726594dbcb396855287b9f24956f1b484761d15d5da0e8ed5ee51f085a094'
 
 
 def check(root):

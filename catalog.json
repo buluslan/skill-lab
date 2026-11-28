@@ -51,6 +51,13 @@
       "skill_name": "bulus-amazon-ads-doctor"
     },
     {
+      "id": "bulus-amz-business-analysis",
+      "access": "member",
+      "repository": "mbgai-members/bulus-amz-business-analysis",
+      "commit": "c2a0fa719ff07465f4021602e9b6ca57391aaa71",
+      "skill_name": "bulus-amz-business-analysis"
+    },
+    {
       "id": "bulus-amz-competitor-monitor",
       "access": "member",
       "repository": "mbgai-members/bulus-amz-competitor-monitor",
