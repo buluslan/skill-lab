@@ -105,7 +105,6 @@
 ![](assets/contact-entries.jpg)
 
 - **个人官网**：[mbgai.vip](https://mbgai.vip/)
-- **飞书 Skill Lab**：[查看工具形态与文档](https://my.feishu.cn/wiki/FV87w7QTVi29Qyk3KiIch2kxnxb)
 - **GitHub 个人主页**：[github.com/buluslan](https://github.com/buluslan)
 - **商务咨询**：[mbgai.vip/#contact](https://mbgai.vip/#contact)
 
