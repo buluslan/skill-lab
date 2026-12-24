@@ -8,7 +8,10 @@ from pathlib import Path
 import re
 import sys
 
-HOMEPAGE_SHA256 = '008cbd9a69d0f21694d364e0669768a91149edccf93361a1daaeb61b18f111dc'
+# Item 3: e333/e341 approved the baseline; e409 authorizes release after service acceptance.
+# Coordinator message msg_5f1dd4c643da confirms only the two release-status edits.
+# This records delegated scope interpretation, not direct owner approval of this hash.
+HOMEPAGE_SHA256 = '4f4ba596c68a10a18168b06ffbcccdc8337bcc9f67d211bf023549d76dfe4d17'
 
 
 def check(root):

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1
+
+- Add an explicit personal membership client using short sessions and the original request.
+- Preserve installation permissions and require user-performed OAuth and binding.
+- Publish the formal personal application entry; user-performed authorization and acceptance remain required.
+
 ## 0.1.0
 
 - Add the bulus Skill Lab entry for task-based discovery of public and member Skills.

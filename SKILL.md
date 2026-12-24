@@ -5,7 +5,7 @@ description: >-
   Discover the public and member tools listed in buluslan's Skill Lab, match tasks to their documented capabilities, and install approved complete packages with the user's own repository access.
   Trigger whenever the user asks about bulus Skill Lab, which of its tools fits a task, public versus member tools, or installing a listed Skill — in any language; 中文用户说「bulus工具库」「Skill Lab有哪些工具」「开源和会员工具」「这个任务用哪个工具」「安装工具库里的Skill」时同样适用。
 metadata:
-  version: 0.1.0
+  version: 0.1.1
 ---
 
 # bulus Skill Lab
@@ -79,3 +79,12 @@ python3 <本包>/scripts/skill_lab.py install <目录中的id> \
 访问类型只是目录分类，不会给账号增加权限。本入口不审核会籍、不邀请或撤权、不使用管理员凭据代下；已有副本也不会因后续撤权被远程删除。目录更新后，下次成功读取即可看到已登记工具，无需每次重装入口。
 
 面向用户先说结果与必要的下一步，用完整短句说明；内部参数和校验细节仅在用户排错需要时展开。
+
+
+## 5. 本人统一申请（0.1.1）
+
+只在用户明确要求本人申请/恢复并且正式服务已发布时使用 `python3 <本包>/scripts/skill_lab.py membership <action>`，不把目录浏览或安装失败当作自动申请指令。服务地址固定为 members.mbgai.vip，不接受聊天中的共享票据、个人 Token 或任意替代地址。
+
+本人依次完成 login、owner、code、confirm --confirm-own-binding、submit；status 查询原申请。登录与星球 OAuth 由本人在浏览器批准，GitHub 设备码仅在登录等待期间保存在私密目录 formal-device.json，由本人查看并输入，Agent 不读取或转贴；绑定指令保存在本人私密目录，由本人发送给指定机器人，不在聊天中转贴验证码、绑定码、令牌或完整私密文件。未由本人确认，不运行 confirm。会话过期用同一账号 login 恢复，禁止代真人、切换账号冒领、重填旧表或批量补发。
+
+后台按现役核验、72 小时与唯一性规则处理，新申请通过后才自动入正式 2 群，已入跳过，满员或未知结果人工处理。状态不代表本人已接受 GitHub 邀请或实际验证私库读取。正式申请入口已上线；真人授权及首次申请验收仍须由本人完成。

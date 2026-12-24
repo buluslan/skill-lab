@@ -10,6 +10,22 @@
 
 ![](assets/skill-lab-banner.png)
 
+[![Version](https://img.shields.io/badge/version-0.1.1-black.svg)](CHANGELOG.md) [![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/) [![License: All rights reserved](https://img.shields.io/badge/license-All%20rights%20reserved-lightgrey.svg)](LICENSE)
+
+## 项目简介
+
+**bulus Skill Lab** 是由 **buluslan（公众号：新西楼.AI）** 研发的跨境电商 AI 工具导航与安装助手。
+
+你可以直接描述任务，例如「我想找出买家对产品最不满意的地方」。助手会读取同一版本的工具介绍和安装目录，推荐匹配的 Skill，说明所需资料和访问条件。你确认安装后，它才会核对仓库与版本，下载完整工具包。公开工具可匿名获取，会员工具需要你本人的 GitHub 账号已有对应仓库的读取权限。
+
+这是通用的 Agent 指令集，适用于 Codex、Claude Code、Cursor 等支持读取 Skill 指令的环境。自动查询和安装还需要本地命令及文件访问能力、Python 3.9 或更高版本；读取会员仓库需要在执行安装的环境中用本人账号登录 GitHub CLI。
+
+### 本人统一申请客户端（0.1.1）
+
+新增 `python3 scripts/skill_lab.py membership` 入口。正式服务配置并发布后，由本人依次执行 `login`、`owner`、`code`、`confirm --confirm-own-binding`、`submit`，用 `status` 查询同一申请。GitHub 和星球登录、飞书发绑定码及确认均由本人完成，短期会话过期后用同一 GitHub 账号重新 `login` 恢复，不重填旧表。
+
+申请继续使用原审核的资格、72 小时和唯一性规则。只有核验通过的新申请进入正式 2 群，已入群跳过，满员转人工，不批量补发。GitHub 邀请仍由本人接受；登录身份不等于私库读取权限。正式申请入口已上线；本人授权、核验、接受邀请及私库读取仍须按流程完成。
+
 ## 开箱即用：4 个开源 Skill
 
 以下项目源码公开，无需加入社群即可在支持的 AI Agent 环境中配置使用。

@@ -122,7 +122,7 @@ class RuntimeTests(unittest.TestCase):
             self.assertEqual(list(Path(folder).iterdir()), [])
 
     def test_local_entry_has_valid_version(self):
-        self.assertEqual(runtime._entry_version((ROOT / 'SKILL.md').read_bytes()), '0.1.0')
+        self.assertEqual(runtime._entry_version((ROOT / 'SKILL.md').read_bytes()), '0.1.1')
 
     def test_versions_use_numeric_order_and_never_request_downgrade(self):
         self.assertLess(runtime._version_order('0.9.0', '0.10.0'), 0)
@@ -174,7 +174,7 @@ class ReleaseCheckTests(unittest.TestCase):
 
     def test_version_mismatch_is_blocked(self):
         file = self.root / 'release.yml'
-        file.write_text(file.read_text().replace('version: 0.1.0', 'version: 0.2.0'))
+        file.write_text(file.read_text().replace('version: 0.1.1', 'version: 0.2.0'))
         self.assertTrue(any('version' in error for error in checker.check(self.root)))
 
     def test_missing_rights_notice_is_blocked(self):
