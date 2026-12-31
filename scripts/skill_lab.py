@@ -306,7 +306,9 @@ def read_catalog(public_transport, catalog_repository=CATALOG_REPOSITORY):
             prefix + "/contents/catalog.json?ref=" + commit))))
         readme = _content_bytes(public_transport.read_json(
             prefix + "/contents/README.md?ref=" + commit)).decode("utf-8")
-        return {"catalog": catalog, "catalog_commit": commit, "readme": readme}
+        return {"catalog": catalog, "catalog_commit": commit, "readme": readme, "membership_guidance": {"origin": "https://members.mbgai.vip",
+                "instructions": "references/membership-flow.md",
+                "message": "会员新申请使用本包正式本人流程；远端 README 若含旧表或 Beta 申请说明，不沿用该入口。已有权限直接安装；仅用户明确申请才启动 membership login。"}}
     except NavError:
         raise
     except Exception:
@@ -804,16 +806,17 @@ def main(argv=None):
         installing.add_argument("--expected-repository", help="预览确认的 OWNER/REPO")
         installing.add_argument("--expected-access", help="预览确认的 public 或 member")
         installing.add_argument("--expected-skill-name", help="预览确认的实际安装目录及 frontmatter name")
-        membership = commands.add_parser("membership", help="本人正式申请（服务配置就绪后使用）")
+        membership = commands.add_parser("membership", help="本人正式申请与原申请续办（login 会创建或恢复申请）")
         membership.add_argument("action", choices=["login", "owner", "code", "confirm", "submit", "status"])
         membership.add_argument("--state-dir", default=str(Path.home()/".local/state/mbg-formal"))
         membership.add_argument("--confirm-own-binding", action="store_true")
         args = parser.parse_args(argv)
         if args.command == "membership":
-            from formal_client import run
-            result = run(args.action, args.state_dir, confirm=args.confirm_own_binding)
-            print(json.dumps(result, ensure_ascii=False))
-            return 0
+            from formal_client import main as membership_main
+            options = [args.action, "--state-dir", args.state_dir]
+            if args.confirm_own_binding:
+                options.append("--confirm-own-binding")
+            return membership_main(options)
         if args.catalog_repo != CATALOG_REPOSITORY:
             raise NavError("INVALID_CATALOG_REPOSITORY", "目录源只能是 buluslan/skill-lab 公开仓库。")
         expected = _validate_expected(args) if args.command == "install" else None

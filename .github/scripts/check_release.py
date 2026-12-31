@@ -8,10 +8,10 @@ from pathlib import Path
 import re
 import sys
 
-# Item 3: e333/e341 approved the baseline; e409 authorizes release after service acceptance.
-# Coordinator message msg_5f1dd4c643da confirms only the two release-status edits.
-# This records delegated scope interpretation, not direct owner approval of this hash.
-HOMEPAGE_SHA256 = '4f4ba596c68a10a18168b06ffbcccdc8337bcc9f67d211bf023549d76dfe4d17'
+# Item 3 e524 attachment: SkillLab正式客户端流程对齐待审-2026-12-31.md.
+# Owner e526: approved; publish only after checks pass.
+# Attachment, complete candidate diff and homepage digest verified before update.
+HOMEPAGE_SHA256 = 'd2af49da8e5c242b17e236403cf4ad541053283979c635a9fd199a637b58a5ce'
 
 
 def check(root):

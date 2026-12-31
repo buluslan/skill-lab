@@ -86,7 +86,7 @@ def run(action,state_dir,*,transport=request,authenticate=login,submission=None,
         value=invoke('code',{})
         if not isinstance(value.get('code'),str): raise ValueError('binding_code_invalid')
         write_state(directory/'formal-binding.json',{'command':'bind '+rid+' '+value['code']})
-        return {'status':'binding_code_saved','message':'绑定指令仅保存在私密状态目录 formal-binding.json，由本人发送给指定机器人。'}
+        return {'status':'binding_code_saved','message':'绑定指令仅保存在私密状态目录 formal-binding.json，由本人查看并发送给正式机器人 MBG 会员服务助手；本人完成后明确确认，再运行 confirm --confirm-own-binding。'}
     if action=='confirm':
         if not confirm: raise ValueError('explicit_personal_binding_confirmation_required')
         return invoke('confirm',{})

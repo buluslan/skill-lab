@@ -6,11 +6,11 @@
 
 这里汇总我开发维护的 18 个跨境电商 AI Skill。其中 4 个开源项目可直接获取使用；其余 14 个进阶 Skill 面向「MBG 跨境AI实战圈」会员开放。
 
-[个人官网](https://mbgai.vip/) · [了解 MBG 跨境AI实战圈](https://my.feishu.cn/wiki/WNi0wh3mIiOLhzkCLFPcwUr9nrg) · [飞书 Skill Lab](https://my.feishu.cn/wiki/FV87w7QTVi29Qyk3KiIch2kxnxb) · [会员申请 GitHub 权限](https://my.feishu.cn/share/base/shrcnXaPBh0FijhkyHsM5WyE5Se) · [企业合作咨询](https://mbgai.vip/#contact)
+[个人官网](https://mbgai.vip/) · [了解 MBG 跨境AI实战圈](https://my.feishu.cn/wiki/WNi0wh3mIiOLhzkCLFPcwUr9nrg) · [飞书 Skill Lab](https://my.feishu.cn/wiki/FV87w7QTVi29Qyk3KiIch2kxnxb) · [会员统一申请](#本人统一申请) · [企业合作咨询](https://mbgai.vip/#contact)
 
 ![](assets/skill-lab-banner.png)
 
-[![Version](https://img.shields.io/badge/version-0.1.1-black.svg)](CHANGELOG.md) [![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/) [![License: All rights reserved](https://img.shields.io/badge/license-All%20rights%20reserved-lightgrey.svg)](LICENSE)
+[![Version](https://img.shields.io/badge/version-0.1.2-black.svg)](CHANGELOG.md) [![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/) [![License: All rights reserved](https://img.shields.io/badge/license-All%20rights%20reserved-lightgrey.svg)](LICENSE)
 
 ## 项目简介
 
@@ -20,11 +20,19 @@
 
 这是通用的 Agent 指令集，适用于 Codex、Claude Code、Cursor 等支持读取 Skill 指令的环境。自动查询和安装还需要本地命令及文件访问能力、Python 3.9 或更高版本；读取会员仓库需要在执行安装的环境中用本人账号登录 GitHub CLI。
 
-### 本人统一申请客户端（0.1.1）
+### 从仓库链接安装入口
 
-新增 `python3 scripts/skill_lab.py membership` 入口。正式服务配置并发布后，由本人依次执行 `login`、`owner`、`code`、`confirm --confirm-own-binding`、`submit`，用 `status` 查询同一申请。GitHub 和星球登录、飞书发绑定码及确认均由本人完成，短期会话过期后用同一 GitHub 账号重新 `login` 恢复，不重填旧表。
+把 `https://github.com/buluslan/skill-lab` 发给 Agent，并说明“安装这个 Skill”。Agent 先读取本仓库 `SKILL.md`，确认宿主的 Skill 目录与同名副本，按宿主规则安装完整包；不要只复制 README。已有同名内容须保留并核对，不静默覆盖。本入口的安装不要求入会或 GitHub 登录，也不自动安装表中的 18 个业务工具。
 
-申请继续使用原审核的资格、72 小时和唯一性规则。只有核验通过的新申请进入正式 2 群，已入群跳过，满员转人工，不批量补发。GitHub 邀请仍由本人接受；登录身份不等于私库读取权限。正式申请入口已上线；本人授权、核验、接受邀请及私库读取仍须按流程完成。
+安装后可以说“介绍工具库”“推荐适合我的免费工具”或“安装 Listing Doctor”。Agent 主动读取目录、解释功能并在明确安装指令内完成预览与安装；只有需要本人登录或遇到实际冲突时停下。仅介绍不会自动申请会员或安装工具。
+
+### 本人统一申请
+
+已是有效会员、尚未取得权限时，对 Agent 说“协助我申请会员工具权限”。Agent 使用本包正式客户端协助推进，不把你送到旧表，也不要求你手填命令参数。流程是 `membership login` → `owner` → `code` → 本人发送并确认绑定 → `confirm --confirm-own-binding` → `submit` → `status`；每个动作都通过 `python3 <本包>/scripts/skill_lab.py membership <动作>` 调用。详细操作与续办见 [本人申请指引](references/membership-flow.md)。
+
+正式服务固定为 `https://members.mbgai.vip`，这是客户端服务地址，不是另一个填表入口。GitHub 与星球授权、个人信息输入、向 **MBG 会员服务助手** 发送绑定指令及确认绑定、接受 GitHub 邀请，均由本人操作。Agent 不读取私密状态文件、不代授权、不索取验证码或 Token。
+
+申请沿用有效资格、72 小时及三方唯一性规则；只有核验通过的新申请自动进入正式 2 群，已入跳过，满员或不确定结果转人工，不批量补发。短期会话过期使用同一账号、同一状态目录 `login` 续办原申请。正式入口曾完成服务验收；本次客户端改动尚未发布，真人授权、核验、接受邀请和私库读取不因服务验收而视为完成。
 
 ## 开箱即用：4 个开源 Skill
 
@@ -39,7 +47,7 @@
 
 ## 会员专享：14 个进阶 Skill
 
-以下项目面向实战圈会员开放。入会核验后，可获得对应 GitHub 私有仓库的读取与版本更新权限。
+以下项目面向实战圈会员开放。入会核验后，可获得对应 GitHub 私有仓库的读取与版本更新权限。表中加入链接供尚未入会者使用；已有权限者直接让 Agent 按工具代码预览并安装，无需再次入会或申请。
 
 | 业务环节 | Skill 名称与代码 | 核心用途与主要输出 | 获取方式 |
 |---|---|---|---|
@@ -60,19 +68,19 @@
 
 ### 加入 MBG 跨境AI实战圈获取会员权限
 
-加入社群后需经人工核验。管理员核对会员档案后，会向你的 GitHub 账号发送组织邀请，手动接受后即可访问上述私有仓库。
+加入社群与开通工具权限是两个步骤：先由本人加入实战圈，再由正式客户端提交本人申请，沿原审核规则核验。收到邀请后必须由本人接受；异常或满员转人工处理。
 
 - **加入社群**：[查看飞书详细权益介绍](https://my.feishu.cn/wiki/WNi0wh3mIiOLhzkCLFPcwUr9nrg) · [电脑端访问知识星球](https://wx.zsxq.com/group/28882111881811) · [手机端访问知识星球](https://wx.zsxq.com/mweb/views/topic/topic.html?group_id=28882111881811)
-- **已是会员申请权限**：请前往 **[GitHub 权限申请表](https://my.feishu.cn/share/base/shrcnXaPBh0FijhkyHsM5WyE5Se)** 提交账号信息。
+- **已是会员申请权限**：让 Agent 按 [本人统一申请](#本人统一申请) 协助；已有申请先查状态或续办，已有私库权限直接安装。
 
 <img src="https://mbgai.vip/media/media/qr/community.png" width="260" />
 
 <details>
 <summary><strong>会员权限申请与运行须知（点击展开）</strong></summary>
 
-1. **填写申请**：有效会员前往 **[GitHub 权限申请表](https://my.feishu.cn/share/base/shrcnXaPBh0FijhkyHsM5WyE5Se)** 填写实战圈编号与 GitHub 登录名或主页链接。星球昵称选填；无账号可先前往 [GitHub](https://github.com/signup) 注册。
-2. **资格核验**：管理员核对会员档案后处理邀请，非系统自动开通。
-3. **接受邀请**：登录 GitHub 确认并接受来自 [mbgai-members](https://github.com/mbgai-members) 组织的邀请，手动接受后权限生效。按各仓库内 `MEMBER-INSTALL.md` 配置使用。使用个人登录凭证即可，切勿向任何人提供密码、短信验证码或个人 Token。
+1. **本人申请与绑定**：Agent 按正式客户端推进；本人完成 GitHub 授权、星球编号和完整昵称输入、星球归属验证、飞书绑定。无 GitHub 账号时由本人在 [GitHub](https://github.com/signup) 注册。旧表、Beta 票据或管理员身份均不用于新申请。
+2. **资格核验与续办**：本人确认绑定后提交；等待既定 72 小时及审核结果。用 `membership status` 查原申请，不重复提交、不换账号重开。失败不能推断为无会籍；保留原申请，按状态处理或交人工。
+3. **接受邀请与安装**：本人在 GitHub 接受 [mbgai-members](https://github.com/mbgai-members) 的邀请。Agent 再以安装环境中本人已授权的 GitHub 身份只读验证目标库并安装完整包；收到邀请、已登录或状态成功都不能替代真实私库读取。参照目标包的 `MEMBER-INSTALL.md`（若有）准备环境。切勿提供密码、短信验证码或个人 Token。
 4. **到期与环境边界**：会员到期后，仓库在线访问与后续更新权限中止，此前已下载到本地的文件不会被删除。各 Skill 按项目文档准备运行环境、模型和数据，第三方费用自理，缺少数据输入时不捏造事实。开源项目与第三方引用的已有许可证继续有效，私库交付权限不撤销历史开源许可。
 </details>
 
