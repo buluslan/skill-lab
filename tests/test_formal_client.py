@@ -52,8 +52,12 @@ class ClientTests(unittest.TestCase):
         self.assertEqual(self.run_client('confirm',confirm=True),{'bound':True})
         self.assertEqual(self.run_client('status'),{'github':'waiting','group':'pending'})
     def test_expired_session_never_calls_status(self):
+        with self.assertRaisesRegex(ValueError, '^personal_session_missing$'):
+            self.run_client('status')
         self.login()
-        with self.assertRaises(ValueError):c.run('status',self.root,transport=self.transport,clock=lambda:2000)
+        with self.assertRaises(ValueError) as expired:
+            c.run('status',self.root,transport=self.transport,clock=lambda:2000)
+        self.assertIsInstance(expired.exception, c.SessionExpired)
         self.assertNotIn('status',[a for a,_ in self.calls])
     def test_wrong_service_metadata_rejected_before_authentication(self):
         with self.assertRaises(ValueError):

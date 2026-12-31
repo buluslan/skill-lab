@@ -306,13 +306,30 @@ def read_catalog(public_transport, catalog_repository=CATALOG_REPOSITORY):
             prefix + "/contents/catalog.json?ref=" + commit))))
         readme = _content_bytes(public_transport.read_json(
             prefix + "/contents/README.md?ref=" + commit)).decode("utf-8")
-        return {"catalog": catalog, "catalog_commit": commit, "readme": readme, "membership_guidance": {"origin": "https://members.mbgai.vip",
-                "instructions": "references/membership-flow.md",
-                "message": "会员新申请使用本包正式本人流程；远端 README 若含旧表或 Beta 申请说明，不沿用该入口。已有权限直接安装；仅用户明确申请才启动 membership login。"}}
+        return {"catalog": catalog, "catalog_commit": commit, "readme": readme,
+                "membership_guidance": {
+                    "origin": "https://members.mbgai.vip",
+                    "instructions": "references/membership-flow.md",
+                    "message": "已有权限且明确要安装，直接预览目标库；明确续办先查原申请状态。"
+                               "仅本人明确申请或确认恢复时启动正式 login；不用旧表或 Beta。"}}
     except NavError:
         raise
     except Exception:
         raise NavError("CATALOG_READ_FAILED", "实时目录或 README 读取解析失败；未使用本地草稿或缓存。") from None
+
+
+def welcome_text(tools):
+    public = sum(item['access'] == 'public' for item in tools)
+    return (
+        '欢迎来到 bulus Skill Lab\n让 AI 真正参与到你的跨境电商生意中。\n\n'
+        '我是由 buluslan（公众号：新西楼.AI）研发的跨境电商 AI 实战助手，'
+        '也是「MBG 跨境AI实战圈」的工具与会员服务入口。\n\n'
+        '这个品还值得做吗？有点击，为什么不出单？广告费花在哪儿了？每天重复整理报表，能不能省点事？\n\n'
+        f'这里有 {len(tools)} 个工具，{public} 个免费、{len(tools) - public} 个会员专享。'
+        '说说你卡在哪儿，我帮你挑，用到哪个再装哪个。\n\n'
+        '- 🎁 免费体验 AI 工具\n- 🧰 逛逛全部工具\n- 🪐 了解 MBG 跨境AI实战圈\n- 🔑 我已经是会员\n\n'
+        '不用拘泥于这些选项，直接跟我聊天就行。'
+    )
 
 
 def _semver(value):
@@ -414,18 +431,21 @@ def check_entry_update(public_transport, catalog_commit, local_skill_path=None):
     try:
         path = local_skill_path if local_skill_path is not None else Path(__file__).resolve().parents[1] / 'SKILL.md'
         with open(path, 'rb') as source:
-            result['local_version'] = _entry_version(source.read(MAX_SKILL_BYTES + 1))
+            local_data = source.read(MAX_SKILL_BYTES + 1)
+            result['local_version'] = _entry_version(local_data)
     except Exception:
         pass
     try:
         remote = public_transport.read_json('repos/' + CATALOG_REPOSITORY + '/contents/SKILL.md?ref=' + catalog_commit)
-        result['online_version'] = _entry_version(_content_bytes(remote))
+        online_data = _content_bytes(remote)
+        result['online_version'] = _entry_version(online_data)
     except Exception:
         result['reason'] = 'online_version_unavailable'
         return result
     if result['local_version'] is None:
         result['reason'] = 'local_version_unavailable'
         return result
+    result['same_skill_file'] = local_data == online_data
     order = _version_order(result['local_version'], result['online_version'])
     result['status'] = 'update_available' if order < 0 else 'local_newer' if order > 0 else 'same_version'
     return result
@@ -824,6 +844,7 @@ def main(argv=None):
         snapshot = read_catalog(public, args.catalog_repo)
         if args.command == "list":
             result = {"status": "ok", **snapshot,
+                      "welcome": welcome_text(snapshot["catalog"]["tools"]),
                       "entry_update": check_entry_update(public, snapshot["catalog_commit"])}
         else:
             catalog = snapshot["catalog"]

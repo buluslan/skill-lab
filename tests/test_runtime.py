@@ -121,8 +121,18 @@ class RuntimeTests(unittest.TestCase):
                 runtime.install(catalog(), 'sample-skill', folder, fetch, apply=True)
             self.assertEqual(list(Path(folder).iterdir()), [])
 
+    def test_welcome_uses_real_catalog_counts(self):
+        tools = runtime.validate_catalog(json.loads((ROOT / 'catalog.json').read_text()))['tools']
+        welcome = runtime.welcome_text(tools)
+        self.assertTrue(welcome.startswith('欢迎来到 bulus Skill Lab\n让 AI 真正参与到你的跨境电商生意中。'))
+        self.assertIn(f'{len(tools)} 个工具', welcome)
+        for access, label in [('public', '免费'), ('member', '会员')]:
+            count = sum(item['access'] == access for item in tools)
+            self.assertIn(f'{count} 个{label}', welcome)
+        self.assertTrue(welcome.endswith('不用拘泥于这些选项，直接跟我聊天就行。'))
+
     def test_local_entry_has_valid_version(self):
-        self.assertEqual(runtime._entry_version((ROOT / 'SKILL.md').read_bytes()), '0.1.2')
+        self.assertEqual(runtime._entry_version((ROOT / 'SKILL.md').read_bytes()), '0.2.0')
 
     def test_versions_use_numeric_order_and_never_request_downgrade(self):
         self.assertLess(runtime._version_order('0.9.0', '0.10.0'), 0)
@@ -139,6 +149,7 @@ class RuntimeTests(unittest.TestCase):
         with mock.patch.object(runtime, 'GitHub', side_effect=AssertionError('no gh')):
             result = runtime.check_entry_update(public, SHA, ROOT / 'SKILL.md')
         self.assertEqual(result['status'], 'same_version')
+        self.assertIs(result['same_skill_file'], True)
         self.assertFalse(result['updated'])
         public.archive.assert_not_called()
         public.read_json.assert_called_once_with('repos/buluslan/skill-lab/contents/SKILL.md?ref=' + SHA)
@@ -174,7 +185,7 @@ class ReleaseCheckTests(unittest.TestCase):
 
     def test_version_mismatch_is_blocked(self):
         file = self.root / 'release.yml'
-        file.write_text(file.read_text().replace('version: 0.1.2', 'version: 0.2.0'))
+        file.write_text(file.read_text().replace('version: 0.2.0', 'version: 0.2.1'))
         self.assertTrue(any('version' in error for error in checker.check(self.root)))
 
     def test_missing_rights_notice_is_blocked(self):

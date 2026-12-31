@@ -8,9 +8,8 @@ from pathlib import Path
 import re
 import sys
 
-# Item 3 e529/e531: owner approved only the 0.1.2 published-status correction.
-# Preserve personal acceptance boundaries; no application-flow or version changes.
-HOMEPAGE_SHA256 = 'd5615f3cd5682eafb3cd3cd227eff5c630e21c17000e5410ce884330d67104ac'
+# Owner-approved homepage for 0.2.0; changes require renewed approval.
+HOMEPAGE_SHA256 = '042974c3a16c756a427140a5bc4527b0c909f52f040672374043e6abc189b51b'
 
 
 def check(root):

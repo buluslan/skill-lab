@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0
+
+- Add a catalog-based welcome and an entry file comparison to the read-only listing.
+- Guide sellers from a business question to a free trial, a selected tool or public community resources.
+- Distinguish the loaded entry from other copies, and existing access from application recovery.
+- Identify expired local sessions without suggesting a restart when the original session cannot be verified.
+
 ## 0.1.2
 
 - Align all membership entry guidance with the formal personal application and recovery contract.

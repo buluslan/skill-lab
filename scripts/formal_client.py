@@ -12,6 +12,10 @@ ORIGIN='https://members.mbgai.vip'
 ACTIONS={'login','apply','recover','owner/start','owner/complete','code','confirm','submit','status'}
 
 
+class SessionExpired(ValueError):
+    """Only a saved session with a known expiry permits recovery guidance."""
+
+
 def request(action,body=None,token=None):
     if action not in ACTIONS|{'config'}: raise ValueError('route_denied')
     headers={'Accept':'application/json'}
@@ -76,8 +80,9 @@ def run(action,state_dir,*,transport=request,authenticate=login,submission=None,
         binding=directory/'formal-binding.json'
         if binding.exists(): read_state(binding);binding.unlink()
         return {'status':'personal_session_saved','message':'已保存本人短期会话，继续原申请；尚不代表权限已开通。'}
-    if not saved or saved['expires_at']<=clock(): raise ValueError('personal_session_expired_login_to_recover')
+    if not saved: raise ValueError('personal_session_missing')
     token,rid=saved['token'],saved['request_id']
+    if saved['expires_at']<=clock(): raise SessionExpired('personal_session_expired_login_to_recover')
     def invoke(a,b): return transport(a,dict(b,request_id=rid),token)
     if action=='owner':
         from formal_owner import verify
@@ -106,7 +111,12 @@ def main(argv=None):
     try:
         print(json.dumps(run(args.action,args.state_dir,confirm=args.confirm_own_binding),ensure_ascii=False))
         return 0
+    except SessionExpired:
+        print(json.dumps({'status':'not_completed','reason':'session_expired',
+                          'message':'本地短期会话已过期。续办时请本人用原 GitHub 账号在同一目录重新授权，再查原申请进度。'},ensure_ascii=False))
+        return 1
     except Exception:
-        print(json.dumps({'status':'not_completed','message':'原申请保留；检查本人短期会话或服务状态，过期后用同一账号 login 恢复，不重填旧表、不重复补发。'},ensure_ascii=False))
+        print(json.dumps({'status':'not_completed',
+                          'message':'这一步的结果还不能确认。请保留现有记录，核对原申请所在目录和服务状态；不要换号重开或重复提交。'},ensure_ascii=False))
         return 1
 if __name__=='__main__': raise SystemExit(main())
