@@ -5,7 +5,7 @@
 - Align all membership entry guidance with the formal personal application and recovery contract.
 - Distinguish free installation, joining, personal authorization, invitation acceptance and existing repository access.
 - Keep remote catalog provenance while explicitly rejecting obsolete application guidance.
-- Local release candidate only; homepage approval and human acceptance remain pending.
+- Officially released as 0.1.2 with homepage approval; human acceptance remains pending.
 
 ## 0.1.1
 

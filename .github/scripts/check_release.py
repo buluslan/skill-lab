@@ -8,10 +8,9 @@ from pathlib import Path
 import re
 import sys
 
-# Item 3 e524 attachment: SkillLab正式客户端流程对齐待审-2026-12-31.md.
-# Owner e526: approved; publish only after checks pass.
-# Attachment, complete candidate diff and homepage digest verified before update.
-HOMEPAGE_SHA256 = 'd2af49da8e5c242b17e236403cf4ad541053283979c635a9fd199a637b58a5ce'
+# Item 3 e529/e531: owner approved only the 0.1.2 published-status correction.
+# Preserve personal acceptance boundaries; no application-flow or version changes.
+HOMEPAGE_SHA256 = 'd5615f3cd5682eafb3cd3cd227eff5c630e21c17000e5410ce884330d67104ac'
 
 
 def check(root):
